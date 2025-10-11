@@ -1,0 +1,31 @@
+# optim
+defaults:
+  - override hydra/launcher: joblib
+
+in_size: 15
+out_size: 12
+epochs: 7
+num_class: 5
+optim: 'adam'
+lr: 1e-3
+wd: 1e-1
+device: cpu
+power: 0.25
+seed: 3407
+
+path: './checkpoint/bci2a/'
+metric: "ALEM"
+hydra:
+  run:
+    dir: outputs/bci/
+  sweep:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}/bci/
+    subdir: '.'
+  launcher:
+    _target_: hydra_plugins.hydra_joblib_launcher.joblib_launcher.JoblibLauncher
+    n_jobs: 16
+  job_logging:
+    handlers:
+      file:
+        class: logging.FileHandler
+        filename: default.log
